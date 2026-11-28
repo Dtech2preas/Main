@@ -12,111 +12,151 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <style>
-        .npo-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.4rem 1rem;
-            background: rgba(37, 99, 235, 0.1);
-            border: 1px solid rgba(37, 99, 235, 0.3);
-            border-radius: 999px;
-            font-size: 0.8rem;
-            font-weight: 700;
+        .npo-container {
+            max-width: 1600px;
+            padding-inline: clamp(1rem, 4vw, 5rem);
+        }
+
+        .npo-page .btn {
+            border-radius: 4px;
+        }
+
+        .npo-page .nav-desktop {
+            gap: clamp(0.85rem, 1.35vw, 1.5rem);
+            white-space: nowrap;
+        }
+
+        .npo-eyebrow {
+            display: block;
+            margin-bottom: 0.65rem;
             color: var(--primary);
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-bottom: 1.25rem;
         }
 
         .npo-hero {
-            background: radial-gradient(circle at 50% 0%, #EFF6FF 0%, #F8FAFC 80%);
-            padding: 2.75rem 0 2rem;
+            background: linear-gradient(120deg, #EFF6FF, #F8FAFC 80%);
+            padding: clamp(2.5rem, 6vw, 6rem) 0;
             border-bottom: 1px solid var(--border);
-            text-align: center;
         }
 
-        .npo-hero-actions {
-            display: flex;
-            justify-content: center;
-            margin-top: 1.25rem;
+        .npo-hero-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+            align-items: center;
+            gap: clamp(2rem, 6vw, 6rem);
+        }
+
+        .npo-hero h1 {
+            font-size: clamp(2.25rem, 4.8vw, 4.75rem);
+            line-height: 1.05;
+            margin-bottom: 1rem;
+            text-wrap: balance;
+        }
+
+        .npo-hero-copy p {
+            max-width: 58ch;
+            font-size: clamp(1rem, 1.6vw, 1.2rem);
+            margin-bottom: 1.5rem;
         }
 
         .npo-stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 0.75rem;
-            max-width: 850px;
-            margin: 1.5rem auto 0;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 1rem;
+            padding: clamp(1rem, 3vw, 2.5rem);
+            background: #102348;
+            border-top: 4px solid #60A5FA;
         }
 
-        .npo-stat-card {
-            background: var(--bg-surface);
-            padding: 1rem;
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow-sm);
-            text-align: center;
+        .npo-stat {
+            border-top: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 0.85rem 0;
+        }
+
+        .npo-stat:first-child {
+            grid-column: 1 / -1;
+            border-top: 0;
+            padding-top: 0;
+        }
+
+        .npo-stat:first-child .npo-stat-val {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+        }
+
+        .npo-stat:last-child {
+            grid-column: 1 / -1;
+            padding-bottom: 0;
         }
 
         .npo-stat-val {
-            font-size: 1.4rem;
+            font-size: clamp(1.25rem, 2vw, 1.7rem);
             font-weight: 800;
-            color: var(--primary);
-            margin-bottom: 0.2rem;
+            color: #FFFFFF;
+            line-height: 1.15;
         }
 
         .npo-stat-lbl {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            font-weight: 600;
+            margin-top: 0.35rem;
+            font-size: 0.85rem;
+            color: #C5D8F4;
         }
 
-        .package-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.25rem;
-            margin: 1.75rem 0;
-        }
-
-        .package-card {
+        .npo-band {
+            padding: clamp(2.5rem, 5vw, 4.75rem) 0;
+            border-bottom: 1px solid var(--border);
             background: var(--bg-surface);
-            border: 1.5px solid var(--border);
-            border-radius: var(--radius-xl);
-            padding: 1.5rem;
-            box-shadow: var(--shadow-sm);
-            display: flex;
-            flex-direction: column;
         }
 
-        .package-card.highlight {
-            border-color: var(--primary);
-            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.15);
-            position: relative;
+        .npo-band-tint {
+            background: #F1F5FB;
         }
 
-        .package-card-icon {
-            width: 42px;
-            height: 42px;
-            border-radius: 10px;
-            background: var(--primary-light);
+        .npo-section-heading {
+            margin-bottom: clamp(1.25rem, 3vw, 2rem);
+        }
+
+        .npo-section-heading p {
+            max-width: 68ch;
+            margin: 0.6rem 0 0;
+        }
+
+        .package-grid, .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(1.25rem, 3vw, 3rem);
+        }
+
+        .package-feature, .timeline-step {
+            padding-top: 1rem;
+            border-top: 2px solid var(--border);
+        }
+
+        .package-feature:first-child {
+            border-top-color: var(--primary);
+        }
+
+        .package-index, .timeline-day {
             color: var(--primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.25rem;
-            margin-bottom: 0.85rem;
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.65rem;
         }
 
-        .package-card h3 {
-            font-size: 1.15rem;
+        .package-feature h3, .timeline-step h3 {
             margin-bottom: 0.5rem;
         }
 
-        .package-card p {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            line-height: 1.5;
-            margin-bottom: 1rem;
+        .package-feature p, .timeline-step p {
+            font-size: 0.95rem;
+        }
+
+        .timeline-step p {
+            margin-bottom: 0;
         }
 
         .package-list {
@@ -130,102 +170,91 @@
         }
 
         .package-list li {
-            display: flex;
-            align-items: flex-start;
-            gap: 0.5rem;
+            padding-left: 1.15rem;
+            position: relative;
+            overflow-wrap: anywhere;
         }
 
         .package-list li span.check {
-            color: #10B981;
+            position: absolute;
+            left: 0;
+            color: #047857;
             font-weight: 800;
         }
 
-        .timeline-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1rem;
-            margin-top: 1.25rem;
-        }
-
-        .timeline-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            padding: 1.25rem;
-            position: relative;
-        }
-
-        .timeline-day {
-            display: inline-block;
-            background: var(--primary);
-            color: white;
-            font-size: 0.72rem;
-            font-weight: 800;
-            padding: 0.2rem 0.55rem;
-            border-radius: 6px;
-            margin-bottom: 0.65rem;
-            letter-spacing: 0.04em;
+        .comparison-scroll {
+            overflow-x: auto;
         }
 
         .comparison-table {
             width: 100%;
+            table-layout: fixed;
             border-collapse: collapse;
-            margin-top: 1.25rem;
             background: var(--bg-surface);
-            border-radius: var(--radius-xl);
-            overflow: hidden;
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow-sm);
         }
 
         .comparison-table th, .comparison-table td {
-            padding: 0.75rem 1rem;
+            padding: 0.85rem clamp(0.45rem, 2vw, 1.5rem);
             text-align: left;
             border-bottom: 1px solid var(--border);
             font-size: 0.9rem;
+            vertical-align: top;
+            overflow-wrap: anywhere;
         }
 
-        .comparison-table th {
+        .comparison-table thead th {
             background: #F8FAFC;
             font-weight: 700;
             color: var(--text-main);
         }
 
         .comparison-table td.agency {
-            color: #EF4444;
+            color: #475569;
             font-weight: 600;
         }
 
         .comparison-table td.dtech {
-            color: #059669;
+            color: #065F46;
             font-weight: 700;
             background: rgba(16, 185, 129, 0.04);
         }
 
-        /* --- Intake Box & Form (Responsive Mobile & Desktop) --- */
-        .intake-box {
-            background: var(--bg-surface);
-            border: 2px solid var(--primary);
-            border-radius: var(--radius-xl);
-            padding: 1.5rem 1.15rem;
-            box-shadow: 0 15px 35px -5px rgba(37, 99, 235, 0.12);
-            max-width: 800px;
-            margin: 0 auto;
-            width: 100%;
-            box-sizing: border-box;
-            overflow: hidden;
+        .npo-support-layout, .npo-split-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+            align-items: start;
+            gap: clamp(1.75rem, 5vw, 5rem);
+        }
+
+        .npo-support-layout {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .npo-detail-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .npo-detail-list li {
+            padding: 0.75rem 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .npo-detail-list p {
+            margin: 0.2rem 0 0;
+            font-size: 0.9rem;
+        }
+
+        #apply {
+            scroll-margin-top: 90px;
         }
 
         .application-privacy-note {
-            margin: 0.75rem 0 1.25rem;
-            padding: 0.85rem 1rem;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            background: #F8FAFC;
+            margin: 0 0 1.25rem;
             color: var(--text-muted);
             font-size: 0.85rem;
             line-height: 1.5;
-            text-align: left;
         }
 
         .npo-mobile-apply {
@@ -236,7 +265,7 @@
             display: none;
         }
 
-        @media (max-width: 1400px) {
+        @media (max-width: 1200px) {
             .nav-desktop {
                 display: none;
             }
@@ -245,14 +274,17 @@
                 display: flex;
             }
 
-            .mobile-call-btn {
-                display: inline-flex;
+        }
+
+        @media (max-width: 800px) {
+            .npo-hero-layout, .package-grid, .timeline-grid, .npo-support-layout, .npo-split-layout {
+                grid-template-columns: minmax(0, 1fr);
             }
         }
 
-        @media (min-width: 640px) {
-            .intake-box {
-                padding: 2.75rem 2.25rem;
+        @media (max-width: 480px) {
+            .comparison-table th, .comparison-table td {
+                font-size: 0.8rem;
             }
         }
 
@@ -266,7 +298,7 @@
 
         @media (min-width: 640px) {
             .form-grid-2 {
-                grid-template-columns: 1fr 1fr;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
 
@@ -290,7 +322,7 @@
             max-width: 100%;
             padding: 0.8rem 1rem;
             border: 1.5px solid var(--border);
-            border-radius: var(--radius-md);
+            border-radius: 4px;
             font-size: 0.95rem;
             box-sizing: border-box;
             background: #FAFAFA;
@@ -306,26 +338,19 @@
             box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
         }
 
-        .deposit-notice-card {
-            background: rgba(37, 99, 235, 0.05);
-            border: 1.5px solid rgba(37, 99, 235, 0.25);
-            border-radius: var(--radius-lg);
-            padding: 1.25rem;
-            margin-bottom: 1.75rem;
-            display: flex;
-            align-items: flex-start;
-            gap: 0.85rem;
-            box-sizing: border-box;
+        .deposit-note {
+            border-left: 3px solid var(--primary);
+            padding: 0.25rem 0 0.25rem 1rem;
         }
 
-        .deposit-notice-card strong {
+        .deposit-note strong {
             color: var(--primary);
             display: block;
             margin-bottom: 0.25rem;
             font-size: 0.95rem;
         }
 
-        .deposit-notice-card p {
+        .deposit-note p {
             color: var(--text-main);
             font-size: 0.885rem;
             line-height: 1.55;
@@ -358,14 +383,11 @@
         }
 
         .faq-item {
-            background: var(--bg-surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            padding: 1.5rem;
-            margin-bottom: 1rem;
+            border-top: 1px solid var(--border);
+            padding: 1rem 0;
         }
 
-        .faq-item h4 {
+        .faq-item h3 {
             font-size: 1.05rem;
             margin-bottom: 0.5rem;
             color: var(--text-main);
@@ -379,11 +401,11 @@
         }
     </style>
 </head>
-<body>
+<body class="npo-page">
 
     <!-- Header Navigation -->
     <header>
-        <div class="container">
+        <div class="container npo-container">
             <nav>
                 <a href="index.html" class="logo">
                     <img src="images/logo.png" alt="DTECH Logo">
@@ -398,7 +420,7 @@
                     <a href="index.html">Home</a>
                     <a href="index.html#development-services">Services</a>
                     <a href="quote.html">Get a Quote</a>
-                    <a href="npo.html" class="active">D-TECH NPO Digital Empowerment Program</a>
+                    <a href="npo.html" class="active" aria-current="page">NPO Program</a>
                     <a href="marketplace.html">Marketplace</a>
                     <a href="ecosystem.html">Ecosystem</a>
                     <a href="about.html">About</a>
@@ -438,132 +460,128 @@
         </div>
     </div>
 
-    <!-- Hero Section -->
-    <section class="npo-hero">
-        <div class="container">
-            <div class="npo-badge">Registered South African NPO / NGO Initiative</div>
-            <h1 style="max-width: 820px; margin: 0 auto 1rem; font-size: 2.5rem; line-height: 1.2;">
-                D-TECH NPO Digital Empowerment Program
-            </h1>
-            <p style="max-width: 680px; margin: 0 auto; color: var(--text-muted); font-size: 1.15rem; line-height: 1.6;">
-                R1,000 complete digital setup for registered non-profits: a Level 2 Dynamic Website, official <code>.org.za</code> domain, and professional Zoho business emails. Delivered and live in 7 days.
-            </p>
-
-            <div class="npo-hero-actions">
-                <a href="#apply" class="btn btn-primary btn-lg">Apply Now &rarr;</a>
+    <main>
+        <!-- Hero Section -->
+        <section class="npo-hero" aria-labelledby="npo-title">
+            <div class="container npo-container npo-hero-layout">
+                <div class="npo-hero-copy">
+                    <span class="npo-eyebrow">For registered South African NPOs and NGOs</span>
+                    <h1 id="npo-title">D-TECH NPO Digital Empowerment Program</h1>
+                    <p>Give donors a place to see your work and get in touch. Get a Level 2 Dynamic Website, an official <code>.org.za</code> domain, and professional Zoho email.</p>
+                    <a href="#apply" class="btn btn-primary btn-lg">Apply Now &rarr;</a>
+                </div>
+                <dl class="npo-stats-grid" aria-label="Package at a glance">
+                    <div class="npo-stat">
+                        <dt class="npo-stat-val">R1,000</dt>
+                        <dd class="npo-stat-lbl">Subsidised flat fee</dd>
+                    </div>
+                    <div class="npo-stat">
+                        <dt class="npo-stat-val">R0 / month</dt>
+                        <dd class="npo-stat-lbl">Hosting fees</dd>
+                    </div>
+                    <div class="npo-stat">
+                        <dt class="npo-stat-val">7 days</dt>
+                        <dd class="npo-stat-lbl">Guaranteed turnaround</dd>
+                    </div>
+                    <div class="npo-stat">
+                        <dt class="npo-stat-val">5 accounts</dt>
+                        <dd class="npo-stat-lbl">Free Zoho business email</dd>
+                    </div>
+                </dl>
             </div>
+        </section>
 
-            <div class="npo-stats-grid">
-                <div class="npo-stat-card">
-                    <div class="npo-stat-val">R 1,000</div>
-                    <div class="npo-stat-lbl">Subsidized Flat Fee</div>
-                </div>
-                <div class="npo-stat-card">
-                    <div class="npo-stat-val">R 0 / mo</div>
-                    <div class="npo-stat-lbl">Zero Monthly Hosting Fees</div>
-                </div>
-                <div class="npo-stat-card">
-                    <div class="npo-stat-val">7 Days</div>
-                    <div class="npo-stat-lbl">Guaranteed Turnaround</div>
-                </div>
-                <div class="npo-stat-card">
-                    <div class="npo-stat-val">5 Accounts</div>
-                    <div class="npo-stat-lbl">Free Zoho Business Emails</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Main Content -->
-    <main style="padding: 2.25rem 0;">
-        <div class="container">
-
-            <!-- Section 1: What is Included -->
-            <div class="section-header" style="text-align: center; max-width: 700px; margin: 0 auto 1.5rem;">
-                <span class="section-pill">All-In-One Package</span>
-                <h2>Everything Your NPO Needs to Attract Donors</h2>
-                <p>Donors, corporate CSI programs, and grantmakers require institutional credibility. This package removes the technical barrier completely.</p>
-            </div>
-
-            <div class="package-grid">
-                <div class="package-card highlight">
-                    <div class="package-card-icon">🌐</div>
-                    <h3>1. Level 2 Dynamic Website</h3>
-                    <p>A fast, mobile-friendly 3–5 page website displaying your mission, community projects, and verified details.</p>
-                    <ul class="package-list">
-                        <li><span class="check">✓</span> Home & Mission Overview</li>
-                        <li><span class="check">✓</span> Programs & Project Photo Gallery</li>
-                        <li><span class="check">✓</span> Bank Details for Donor EFTs (Copy Button)</li>
-                        <li><span class="check">✓</span> Direct WhatsApp Chat Button for Donors</li>
-                        <li><span class="check">✓</span> Verified PBO / Section 18A Information</li>
-                    </ul>
+        <!-- Section 1: What is Included -->
+        <section class="npo-band" aria-labelledby="npo-package-title">
+            <div class="container npo-container">
+                <div class="npo-section-heading">
+                    <span class="npo-eyebrow">All-in-one package</span>
+                    <h2 id="npo-package-title">Everything Your NPO Needs to Attract Donors</h2>
+                    <p>Donors, corporate CSI programs, and grantmakers require institutional credibility. This package removes the technical barrier completely.</p>
                 </div>
 
-                <div class="package-card">
-                    <div class="package-card-icon">🔒</div>
-                    <h3>2. Official Domain Registration</h3>
-                    <p>Your organization's official web address registered for 1 full year under your legal name.</p>
-                    <ul class="package-list">
-                        <li><span class="check">✓</span> 1-Year <code>.org.za</code> or <code>.co.za</code> included</li>
-                        <li><span class="check">✓</span> Full DNS configuration & Cloud routing</li>
-                        <li><span class="check">✓</span> Free HTTPS / SSL encryption certificate</li>
-                        <li><span class="check">✓</span> Standard registry renewal (~R150/year only)</li>
-                    </ul>
-                </div>
+                <div class="package-grid">
+                    <div class="package-feature">
+                        <span class="package-index" aria-hidden="true">01 / WEBSITE</span>
+                        <h3>Level 2 Dynamic Website</h3>
+                        <p>A fast, mobile-friendly 3–5 page website displaying your mission, community projects, and verified details.</p>
+                        <ul class="package-list">
+                            <li><span class="check" aria-hidden="true">✓</span> Home &amp; Mission Overview</li>
+                            <li><span class="check" aria-hidden="true">✓</span> Programs &amp; Project Photo Gallery</li>
+                            <li><span class="check" aria-hidden="true">✓</span> Bank Details for Donor EFTs (Copy Button)</li>
+                            <li><span class="check" aria-hidden="true">✓</span> Direct WhatsApp Chat Button for Donors</li>
+                            <li><span class="check" aria-hidden="true">✓</span> Verified PBO / Section 18A Information</li>
+                        </ul>
+                    </div>
 
-                <div class="package-card">
-                    <div class="package-card-icon">✉️</div>
-                    <h3>3. Professional Zoho Email Setup</h3>
-                    <p>Upgrade from a generic personal Gmail address to trusted official inboxes with zero monthly subscriptions.</p>
-                    <ul class="package-list">
-                        <li><span class="check">✓</span> 5 custom accounts (e.g., info@npo.org.za)</li>
-                        <li><span class="check">✓</span> 5GB storage per inbox on Zoho forever-free tier</li>
-                        <li><span class="check">✓</span> Configured on Android, iPhone & laptops</li>
-                        <li><span class="check">✓</span> Zero monthly software retainers</li>
-                    </ul>
+                    <div class="package-feature">
+                        <span class="package-index" aria-hidden="true">02 / DOMAIN</span>
+                        <h3>Official Domain Registration</h3>
+                        <p>Your organization's official web address registered for 1 full year under your legal name.</p>
+                        <ul class="package-list">
+                            <li><span class="check" aria-hidden="true">✓</span> 1-Year <code>.org.za</code> or <code>.co.za</code> included</li>
+                            <li><span class="check" aria-hidden="true">✓</span> Full DNS configuration &amp; Cloud routing</li>
+                            <li><span class="check" aria-hidden="true">✓</span> Free HTTPS / SSL encryption certificate</li>
+                            <li><span class="check" aria-hidden="true">✓</span> Standard registry renewal (~R150/year only)</li>
+                        </ul>
+                    </div>
+
+                    <div class="package-feature">
+                        <span class="package-index" aria-hidden="true">03 / EMAIL</span>
+                        <h3>Professional Zoho Email Setup</h3>
+                        <p>Upgrade from a generic personal Gmail address to trusted official inboxes with zero monthly subscriptions.</p>
+                        <ul class="package-list">
+                            <li><span class="check" aria-hidden="true">✓</span> 5 custom accounts (e.g., info@npo.org.za)</li>
+                            <li><span class="check" aria-hidden="true">✓</span> 5GB storage per inbox on Zoho forever-free tier</li>
+                            <li><span class="check" aria-hidden="true">✓</span> Configured on Android, iPhone &amp; laptops</li>
+                            <li><span class="check" aria-hidden="true">✓</span> Zero monthly software retainers</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
+        </section>
 
-            <!-- Section 2: Comparison -->
-            <div style="margin: 2.5rem 0;">
-                <div class="section-header" style="text-align: center; max-width: 650px; margin: 0 auto 1.25rem;">
-                    <span class="section-pill">Cost Comparison</span>
-                    <h2>D-TECH NPO Digital Empowerment Program vs Commercial Agency</h2>
+        <!-- Section 2: Comparison -->
+        <section class="npo-band npo-band-tint" aria-labelledby="npo-comparison-title">
+            <div class="container npo-container">
+                <div class="npo-section-heading">
+                    <span class="npo-eyebrow">Cost comparison</span>
+                    <h2 id="npo-comparison-title">D-TECH NPO Program vs. a Commercial Agency</h2>
                     <p>We designed this program so small community initiatives don't get locked out by agency rates.</p>
                 </div>
 
-                <div style="overflow-x: auto;">
+                <div class="comparison-scroll">
                     <table class="comparison-table">
                         <thead>
                             <tr>
-                                <th>Feature</th>
-                                <th>Commercial Web Agency</th>
-                                <th>D-TECH NPO Digital Empowerment Program</th>
+                                <th scope="col">Feature</th>
+                                <th scope="col">Commercial Web Agency</th>
+                                <th scope="col">D-TECH NPO Program</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><strong>Initial Setup Cost</strong></td>
+                                <th scope="row">Initial Setup Cost</th>
                                 <td class="agency">R 6,000 – R 15,000</td>
                                 <td class="dtech">R 1,000 Flat Fee</td>
                             </tr>
                             <tr>
-                                <td><strong>Monthly Hosting Fee</strong></td>
+                                <th scope="row">Monthly Hosting Fee</th>
                                 <td class="agency">R 250 – R 500 / month</td>
                                 <td class="dtech">R 0 / month (Free Cloud Hosting)</td>
                             </tr>
                             <tr>
-                                <td><strong>Professional Business Email</strong></td>
+                                <th scope="row">Professional Business Email</th>
                                 <td class="agency">R 80 – R 150 / user / month</td>
                                 <td class="dtech">5 Accounts Included Free (Zoho)</td>
                             </tr>
                             <tr>
-                                <td><strong>Turnaround Time</strong></td>
+                                <th scope="row">Turnaround Time</th>
                                 <td class="agency">3 to 6 Weeks</td>
                                 <td class="dtech">7 Days Guaranteed</td>
                             </tr>
                             <tr>
-                                <td><strong>Payment Terms</strong></td>
+                                <th scope="row">Payment Terms</th>
                                 <td class="agency">100% or Strict Retainers</td>
                                 <td class="dtech">R 500 Deposit / R 500 on Launch</td>
                             </tr>
@@ -571,218 +589,214 @@
                     </table>
                 </div>
             </div>
+        </section>
 
-            <!-- Section 3: 7-Day Timeline -->
-            <div style="margin: 2.5rem 0;">
-                <div class="section-header" style="text-align: center; max-width: 650px; margin: 0 auto 1.25rem;">
-                    <span class="section-pill">Timeline</span>
-                    <h2>The 7-Day Launch Roadmap</h2>
+        <!-- Section 3: 7-Day Timeline -->
+        <section class="npo-band" aria-labelledby="npo-timeline-title">
+            <div class="container npo-container">
+                <div class="npo-section-heading">
+                    <span class="npo-eyebrow">Timeline</span>
+                    <h2 id="npo-timeline-title">The 7-Day Launch Roadmap</h2>
                     <p>Predictable, milestone-based execution from intake to going live.</p>
                 </div>
 
                 <div class="timeline-grid">
-                    <div class="timeline-card">
+                    <div class="timeline-step">
                         <span class="timeline-day">DAY 1 – 2</span>
-                        <h4>Domain Registration</h4>
-                        <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">Submit your registration details and R500 deposit. We register your official <code>.org.za</code> or <code>.co.za</code> domain and begin project setup.</p>
+                        <h3>Domain Registration</h3>
+                        <p>Submit your registration details and R500 deposit. We register your official <code>.org.za</code> or <code>.co.za</code> domain and begin project setup.</p>
                     </div>
-                    <div class="timeline-card">
+                    <div class="timeline-step">
                         <span class="timeline-day">DAY 3 – 5</span>
-                        <h4>Design & Zoho Mail</h4>
-                        <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">We build your 3–5 pages with your mission, banking details, and project photos. We create 5 Zoho business email inboxes.</p>
+                        <h3>Design &amp; Zoho Mail</h3>
+                        <p>We build your 3–5 pages with your mission, banking details, and project photos. We create 5 Zoho business email inboxes.</p>
                     </div>
-                    <div class="timeline-card">
+                    <div class="timeline-step">
                         <span class="timeline-day">DAY 6 – 7</span>
-                        <h4>Review & Go Live</h4>
-                        <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">You review the private preview, connect email to your smartphones, approve the launch, and settle the remaining R500 balance.</p>
+                        <h3>Review &amp; Go Live</h3>
+                        <p>You review the private preview, connect email to your smartphones, approve the launch, and settle the remaining R500 balance.</p>
                     </div>
                 </div>
             </div>
+        </section>
 
-            <!-- Section 4: What We Need From You -->
-            <div style="background: #F8FAFC; border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 1.75rem 1.5rem; margin-bottom: 2rem;">
-                <div style="max-width: 720px; margin: 0 auto;">
-                    <h3 style="font-size: 1.35rem; margin-bottom: 0.75rem;">📋 What We Need From You</h3>
-                    <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.25rem;">Have these 4 items ready when submitting your application:</p>
-                    
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.85rem;">
-                        <div style="background: white; padding: 1rem 1.15rem; border-radius: var(--radius-md); border: 1px solid var(--border);">
-                            <strong>1. NPO / NPC Certificate</strong>
-                            <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0.35rem 0 0;">Proof of registration with DSD (NPO number) or CIPC (NPC number).</p>
-                        </div>
-                        <div style="background: white; padding: 1rem 1.15rem; border-radius: var(--radius-md); border: 1px solid var(--border);">
-                            <strong>2. Organization Logo</strong>
-                            <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0.35rem 0 0;">Your digital logo file.</p>
-                        </div>
-                        <div style="background: white; padding: 1rem 1.15rem; border-radius: var(--radius-md); border: 1px solid var(--border);">
-                            <strong>3 Community Photos</strong>
-                            <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0.35rem 0 0;">Clear photos of your facilities, team members, or community projects.</p>
-                        </div>
-                        <div style="background: white; padding: 1rem 1.15rem; border-radius: var(--radius-md); border: 1px solid var(--border);">
-                            <strong>4. Bank Details (Optional)</strong>
-                            <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0.35rem 0 0;">Official bank account details for direct donor EFT deposits.</p>
-                        </div>
+        <!-- Section 4: Application checklist and donor transparency -->
+        <div class="npo-band npo-band-tint">
+            <div class="container npo-container npo-support-layout">
+                <section aria-labelledby="npo-checklist-title">
+                    <div class="npo-section-heading">
+                        <span class="npo-eyebrow">Before you apply</span>
+                        <h2 id="npo-checklist-title">What We Need From You</h2>
+                        <p>Have these items ready when submitting your application:</p>
                     </div>
-                </div>
+                    <ul class="npo-detail-list">
+                        <li>
+                            <strong>NPO / NPC Certificate</strong>
+                            <p>Proof of registration with DSD (NPO number) or CIPC (NPC number).</p>
+                        </li>
+                        <li>
+                            <strong>Organisation Logo</strong>
+                            <p>Your digital logo file.</p>
+                        </li>
+                        <li>
+                            <strong>Three Community Photos</strong>
+                            <p>Clear photos of your facilities, team members, or community projects.</p>
+                        </li>
+                        <li>
+                            <strong>Bank Details (Optional)</strong>
+                            <p>Official bank account details for direct donor EFT deposits.</p>
+                        </li>
+                    </ul>
+                </section>
+                <section aria-labelledby="npo-transparency-title">
+                    <div class="npo-section-heading">
+                        <span class="npo-eyebrow">For your donors</span>
+                        <h2 id="npo-transparency-title">Donor Transparency &amp; Compliance Support</h2>
+                        <p>Give sponsors and grantmakers a place to verify your organisation’s information and review its work.</p>
+                    </div>
+                    <ul class="npo-detail-list">
+                        <li>
+                            <strong>Verified PBO / Section 18A Information</strong>
+                            <p>Display only existing, verifiable SARS approvals and applicable reference numbers held by your organisation.</p>
+                        </li>
+                        <li>
+                            <strong>Donor Banking Information</strong>
+                            <p>Dedicated banking details for direct EFT contributions.</p>
+                        </li>
+                        <li>
+                            <strong>Annual Reports &amp; Documents</strong>
+                            <p>Downloadable reports, registration certificates and governance documents.</p>
+                        </li>
+                        <li>
+                            <strong>Section 18A Receipt Information</strong>
+                            <p>Display existing SARS Section 18A approval details and qualifying receipt information only where your organisation already holds the required SARS approval.</p>
+                        </li>
+                    </ul>
+                </section>
             </div>
-
-            <!-- Donor Transparency & Compliance Support -->
-            <div style="background: #FFFFFF; border: 1.5px solid rgba(16, 185, 129, 0.35); border-radius: var(--radius-xl); padding: 1.5rem; margin: 0 auto 2rem; max-width: 820px; box-shadow: var(--shadow-sm); box-sizing: border-box;">
-                <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
-                    <span style="font-size: 1.6rem; line-height: 1;">🏛️</span>
-                    <h3 style="font-size: 1.25rem; margin: 0; color: #065F46;">Donor Transparency &amp; Compliance Support</h3>
-                </div>
-                <p style="margin: 0 0 1rem; color: var(--text-muted); font-size: 0.92rem; line-height: 1.5;">
-                    Corporate sponsors and grantmakers need confidence in the organisations they support. Your Level 2 website includes:
-                </p>
-
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.75rem; margin-bottom: 1rem;">
-                    <div style="background: #F8FAFC; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 0.85rem 1rem;">
-                        <strong style="color: var(--text-main); font-size: 0.9rem; display: block; margin-bottom: 0.25rem;">✓ Verified PBO / Section 18A Information</strong>
-                        <p style="margin: 0; font-size: 0.84rem; color: var(--text-muted); line-height: 1.45;">Display only existing, verifiable SARS approvals and applicable reference numbers held by your organisation.</p>
-                    </div>
-                    <div style="background: #F8FAFC; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 0.85rem 1rem;">
-                        <strong style="color: var(--text-main); font-size: 0.9rem; display: block; margin-bottom: 0.25rem;">✓ Donor Banking Information</strong>
-                        <p style="margin: 0; font-size: 0.84rem; color: var(--text-muted); line-height: 1.45;">Dedicated banking details for direct EFT contributions.</p>
-                    </div>
-                    <div style="background: #F8FAFC; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 0.85rem 1rem;">
-                        <strong style="color: var(--text-main); font-size: 0.9rem; display: block; margin-bottom: 0.25rem;">✓ Annual Reports &amp; Documents</strong>
-                        <p style="margin: 0; font-size: 0.84rem; color: var(--text-muted); line-height: 1.45;">Downloadable reports, registration certificates and governance documents.</p>
-                    </div>
-                    <div style="background: #F8FAFC; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 0.85rem 1rem;">
-                        <strong style="color: var(--text-main); font-size: 0.9rem; display: block; margin-bottom: 0.25rem;">✓ Section 18A Receipt Information</strong>
-                        <p style="margin: 0; font-size: 0.84rem; color: var(--text-muted); line-height: 1.45;">Display existing SARS Section 18A approval details and qualifying receipt information only where your organisation already holds the required SARS approval.</p>
-                    </div>
-                </div>
-
-                <p style="margin: 0; font-size: 0.86rem; color: #065F46; font-weight: 600; text-align: center; background: rgba(16, 185, 129, 0.08); padding: 0.65rem 0.85rem; border-radius: var(--radius-sm); border: 1px solid rgba(16, 185, 129, 0.2);">
-                    Give potential donors a professional, accessible place to verify your organisation's information and review its work.
-                </p>
-            </div>
-
-            <!-- Section 5: Intake Form -->
-            <div id="apply" style="scroll-margin-top: 100px;">
-                <div class="intake-box">
-                    <div style="text-align: center; margin-bottom: 1.5rem;">
-                        <span class="section-pill">Direct Application</span>
-                        <h2 style="font-size: 1.75rem; margin: 0.4rem 0;">Apply for the D-TECH NPO Digital Empowerment Program</h2>
-                        <p style="color: var(--text-muted); font-size: 0.92rem; max-width: 620px; margin: 0 auto;">Complete the form to open a pre-filled WhatsApp message. Review it and tap Send to submit your application; then share your registration certificate, logo, and project photos in the chat.</p>
-                    </div>
-
-                    <p class="application-privacy-note">This form prepares a message in WhatsApp; it does not submit an application directly. Review the details before sending, and do not include passwords, PINs, or sensitive banking credentials.</p>
-
-                    <!-- Deposit Terms Callout -->
-                    <div class="deposit-notice-card">
-                        <span style="font-size: 1.25rem; line-height: 1;">🏷️</span>
-                        <div>
-                            <strong>Deposit Terms:</strong>
-                            <p>The R500 deposit covers registering your official domain name and secures your 7-day build slot. The final R500 balance is payable after you review the completed website and approve it.</p>
-                        </div>
-                    </div>
-
-                    <form id="npoIntakeForm">
-                        <div class="form-grid-2">
-                            <div class="intake-group">
-                                <label for="npoName">Organization Name *</label>
-                                <input type="text" id="npoName" placeholder="e.g. Grace Youth Care Centre" required>
-                            </div>
-                            <div class="intake-group">
-                                <label for="npoReg">Registration Number *</label>
-                                <input type="text" id="npoReg" placeholder="e.g. DSD NPO: 123-456 or NPC: 2024/..." required>
-                            </div>
-                        </div>
-
-                        <div class="form-grid-2">
-                            <div class="intake-group">
-                                <label for="directorName">Director / Contact Person *</label>
-                                <input type="text" id="directorName" placeholder="e.g. Sarah Dlamini" required>
-                            </div>
-                            <div class="intake-group">
-                                <label for="contactPhone">WhatsApp / Cell Number *</label>
-                                <input type="tel" id="contactPhone" placeholder="e.g. 072 123 4567" required>
-                            </div>
-                        </div>
-
-                        <div class="form-grid-2">
-                            <div class="intake-group">
-                                <label for="currentEmail">Current Email (Gmail / Yahoo) *</label>
-                                <input type="email" id="currentEmail" placeholder="e.g. graceyouth@gmail.com" required>
-                            </div>
-                            <div class="intake-group">
-                                <label for="desiredDomain">Preferred Domain Name *</label>
-                                <input type="text" id="desiredDomain" placeholder="e.g. graceyouth.org.za" required>
-                            </div>
-                        </div>
-
-                        <div class="intake-group">
-                            <label for="location">Location (Town / Province) *</label>
-                            <input type="text" id="location" placeholder="e.g. Soweto, Gauteng" required>
-                        </div>
-
-                        <div class="intake-group">
-                            <label for="mission">Brief Mission / Focus *</label>
-                            <textarea id="mission" rows="3" placeholder="Briefly describe what your organization does (e.g. After-school tutoring, feeding scheme, elderly care)..." required></textarea>
-                        </div>
-
-                        <div id="formError" style="display: none; background: #FEE2E2; color: #DC2626; padding: 0.75rem 1rem; border-radius: var(--radius-md); font-size: 0.85rem; font-weight: 600; margin-bottom: 1.25rem;">
-                            Please fill in all required fields before continuing.
-                        </div>
-
-                        <button type="submit" class="btn btn-whatsapp btn-lg" style="width: 100%; justify-content: center; font-size: 1.05rem; padding: 0.9rem; box-sizing: border-box;">
-                            Continue to WhatsApp to Send Application &rarr;
-                        </button>
-
-                        <div style="text-align: center; margin-top: 1rem;">
-                            <button type="button" id="copyFormBtn" style="background: none; border: none; color: var(--text-muted); font-size: 0.85rem; text-decoration: underline; cursor: pointer;">
-                                Or copy details to clipboard
-                            </button>
-                            <div id="copyNotice" style="display: none; color: #059669; font-size: 0.8rem; font-weight: 600; margin-top: 0.35rem;">
-                                Application details copied to clipboard!
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
-
-            <!-- Section 6: FAQ -->
-            <div style="margin-top: 2.5rem; max-width: 760px; margin-left: auto; margin-right: auto;">
-                <div class="section-header" style="text-align: center; margin-bottom: 1.25rem;">
-                    <span class="section-pill">FAQ</span>
-                    <h2>Frequently Asked Questions</h2>
-                </div>
-
-                <div class="faq-item">
-                    <h4>Are there any hidden monthly hosting fees?</h4>
-                    <p>No. Your website is deployed on high-performance cloud hosting with zero monthly fees. The R1,000 fee covers the complete setup.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h4>How much does the domain cost after the first year?</h4>
-                    <p>Domain registration is covered for 12 months. After 1 year, standard annual domain registry renewal is approximately R150/year for <code>.org.za</code> or <code>.co.za</code>.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h4>How does Zoho Mail work?</h4>
-                    <p>Zoho's free tier includes 5 user inboxes with 5GB storage each. You receive custom emails on your domain without paying monthly software subscriptions. We configure the mail app on your phones and computers.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h4>Can our website accept direct donor payments?</h4>
-                    <p>Yes. Your site includes an official Banking Details card with a 1-click "Copy Account" button so donors can do direct EFTs. Yoco is the online card payment gateway we integrate.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h4>Who qualifies for this program?</h4>
-                    <p>Any registered South African Non-Profit Organisation (DSD NPO), Non-Profit Company (CIPC NPC), Community-Based Organisation (CBO), or registered Church/PBO holding valid registration credentials.</p>
-                </div>
-            </div>
-
         </div>
+
+        <!-- Section 5: Intake Form -->
+        <section class="npo-band" id="apply" aria-labelledby="npo-apply-title">
+            <div class="container npo-container npo-split-layout">
+                <div>
+                    <div class="npo-section-heading">
+                        <span class="npo-eyebrow">Direct application</span>
+                        <h2 id="npo-apply-title">Apply for the NPO Program</h2>
+                        <p>Complete the form to open a pre-filled WhatsApp message. Review it and tap Send to submit your application; then share your registration certificate, logo, and project photos in the chat.</p>
+                    </div>
+                    <div class="deposit-note">
+                        <strong>Deposit terms</strong>
+                        <p>The R500 deposit covers registering your official domain name and secures your 7-day build slot. The final R500 balance is payable after you review the completed website and approve it.</p>
+                    </div>
+                </div>
+
+                <form id="npoIntakeForm">
+                    <p class="application-privacy-note">This form prepares a message in WhatsApp; it does not submit an application directly. Review the details before sending, and do not include passwords, PINs, or sensitive banking credentials.</p>
+                    <div class="form-grid-2">
+                        <div class="intake-group">
+                            <label for="npoName">Organization Name *</label>
+                            <input type="text" id="npoName" placeholder="e.g. Grace Youth Care Centre" required>
+                        </div>
+                        <div class="intake-group">
+                            <label for="npoReg">Registration Number *</label>
+                            <input type="text" id="npoReg" placeholder="e.g. DSD NPO: 123-456 or NPC: 2024/..." required>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="intake-group">
+                            <label for="directorName">Director / Contact Person *</label>
+                            <input type="text" id="directorName" placeholder="e.g. Sarah Dlamini" required>
+                        </div>
+                        <div class="intake-group">
+                            <label for="contactPhone">WhatsApp / Cell Number *</label>
+                            <input type="tel" id="contactPhone" placeholder="e.g. 072 123 4567" required>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="intake-group">
+                            <label for="currentEmail">Current Email (Gmail / Yahoo) *</label>
+                            <input type="email" id="currentEmail" placeholder="e.g. graceyouth@gmail.com" required>
+                        </div>
+                        <div class="intake-group">
+                            <label for="desiredDomain">Preferred Domain Name *</label>
+                            <input type="text" id="desiredDomain" placeholder="e.g. graceyouth.org.za" required>
+                        </div>
+                    </div>
+
+                    <div class="intake-group">
+                        <label for="location">Location (Town / Province) *</label>
+                        <input type="text" id="location" placeholder="e.g. Soweto, Gauteng" required>
+                    </div>
+
+                    <div class="intake-group">
+                        <label for="mission">Brief Mission / Focus *</label>
+                        <textarea id="mission" rows="3" placeholder="Briefly describe what your organization does (e.g. After-school tutoring, feeding scheme, elderly care)..." required></textarea>
+                    </div>
+
+                    <div id="formError" style="display: none; background: #FEE2E2; color: #DC2626; padding: 0.75rem 1rem; border-radius: 4px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1.25rem;">
+                        Please fill in all required fields before continuing.
+                    </div>
+
+                    <button type="submit" class="btn btn-whatsapp btn-lg" style="width: 100%; justify-content: center; font-size: 1.05rem; padding: 0.9rem; box-sizing: border-box;">
+                        Continue to WhatsApp &rarr;
+                    </button>
+
+                    <div style="text-align: center; margin-top: 1rem;">
+                        <button type="button" id="copyFormBtn" style="background: none; border: none; color: var(--text-muted); font-size: 0.85rem; text-decoration: underline; cursor: pointer;">
+                            Or copy details to clipboard
+                        </button>
+                        <div id="copyNotice" style="display: none; color: #059669; font-size: 0.8rem; font-weight: 600; margin-top: 0.35rem;">
+                            Application details copied to clipboard!
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Section 6: FAQ -->
+        <section class="npo-band npo-band-tint" aria-labelledby="npo-faq-title">
+            <div class="container npo-container npo-split-layout">
+                <div>
+                    <span class="npo-eyebrow">FAQ</span>
+                    <h2 id="npo-faq-title">Frequently Asked Questions</h2>
+                </div>
+
+                <div>
+                    <div class="faq-item">
+                        <h3>Are there any hidden monthly hosting fees?</h3>
+                        <p>No. Your website is deployed on high-performance cloud hosting with zero monthly fees. The R1,000 fee covers the complete setup.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>How much does the domain cost after the first year?</h3>
+                        <p>Domain registration is covered for 12 months. After 1 year, standard annual domain registry renewal is approximately R150/year for <code>.org.za</code> or <code>.co.za</code>.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>How does Zoho Mail work?</h3>
+                        <p>Zoho's free tier includes 5 user inboxes with 5GB storage each. You receive custom emails on your domain without paying monthly software subscriptions. We configure the mail app on your phones and computers.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>Can our website accept direct donor payments?</h3>
+                        <p>Yes. Your site includes an official Banking Details card with a 1-click "Copy Account" button so donors can do direct EFTs. Yoco is the online card payment gateway we integrate.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>Who qualifies for this program?</h3>
+                        <p>Any registered South African Non-Profit Organisation (DSD NPO), Non-Profit Company (CIPC NPC), Community-Based Organisation (CBO), or registered Church/PBO holding valid registration credentials.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- Footer -->
     <footer>
-        <div class="container">
+        <div class="container npo-container">
             <div class="footer-top">
                 <div class="footer-brand">
                     <h3>THE D-TECH ECOSYSTEM</h3>
