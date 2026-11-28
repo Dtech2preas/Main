@@ -1,24 +1,136 @@
 <!DOCTYPE html>
-<html lang="en-ZA">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Affordable digital support for South African NPOs and NGOs. Explore the R1,000 website package and ask about subsidised services like D-TECH Letterhead Studio.">
+    <meta name="description" content="Subsidized R1,000 digital package for registered South African NPOs and NGOs: Level 2 website, .org.za domain, and professional Zoho email in 7 days.">
     <meta name="author" content="D-TECH Services">
-    <title>NPO Digital Empowerment Hub | D-TECH Services</title>
-    <meta property="og:title" content="D-TECH NPO Digital Empowerment Hub">
-    <meta property="og:description" content="Affordable websites and everyday digital tools for South African NPOs, NGOs and community organisations.">
-    <meta property="og:type" content="website">
+    <title>D-TECH NPO Digital Empowerment Program | D-TECH Services</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/npo.css">
     <style>
+        .npo-container {
+            max-width: 1600px;
+            padding-inline: clamp(1rem, 4vw, 5rem);
+        }
+
+        .npo-page .btn {
+            border-radius: 4px;
+        }
+
         .npo-page .nav-desktop {
             gap: clamp(0.85rem, 1.35vw, 1.5rem);
             white-space: nowrap;
+        }
+
+        .npo-eyebrow {
+            display: block;
+            margin-bottom: 0.65rem;
+            color: var(--primary);
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .npo-hero {
+            background: linear-gradient(120deg, #EFF6FF, #F8FAFC 80%);
+            padding: clamp(2.5rem, 6vw, 6rem) 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .npo-hero-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+            align-items: center;
+            gap: clamp(2rem, 6vw, 6rem);
+        }
+
+        .npo-hero h1 {
+            font-size: clamp(2.25rem, 4.8vw, 4.75rem);
+            line-height: 1.05;
+            margin-bottom: 1rem;
+            text-wrap: balance;
+        }
+
+        .npo-hero-copy p {
+            max-width: 58ch;
+            font-size: clamp(1rem, 1.6vw, 1.2rem);
+            margin-bottom: 1.5rem;
+        }
+
+        .npo-hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        #website-package {
+            scroll-margin-top: 90px;
+        }
+
+        .npo-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 1rem;
+            padding: clamp(1rem, 3vw, 2.5rem);
+            background: #102348;
+            border-top: 4px solid #60A5FA;
+        }
+
+        .npo-stat {
+            border-top: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 0.85rem 0;
+        }
+
+        .npo-stat:first-child {
+            grid-column: 1 / -1;
+            border-top: 0;
+            padding-top: 0;
+        }
+
+        .npo-stat:first-child .npo-stat-val {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+        }
+
+        .npo-stat:last-child {
+            grid-column: 1 / -1;
+            padding-bottom: 0;
+        }
+
+        .npo-stat-val {
+            font-size: clamp(1.25rem, 2vw, 1.7rem);
+            font-weight: 800;
+            color: #FFFFFF;
+            line-height: 1.15;
+        }
+
+        .npo-stat-lbl {
+            margin-top: 0.35rem;
+            font-size: 0.85rem;
+            color: #C5D8F4;
+        }
+
+        .npo-band {
+            padding: clamp(2.5rem, 5vw, 4.75rem) 0;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-surface);
+        }
+
+        .npo-band-tint {
+            background: #F1F5FB;
+        }
+
+        .npo-section-heading {
+            margin-bottom: clamp(1.25rem, 3vw, 2rem);
+        }
+
+        .npo-section-heading p {
+            max-width: 68ch;
+            margin: 0.6rem 0 0;
         }
 
         .package-grid, .timeline-grid {
@@ -117,11 +229,15 @@
             background: rgba(16, 185, 129, 0.04);
         }
 
-        .npo-support-layout {
+        .npo-support-layout, .npo-split-layout {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
             align-items: start;
             gap: clamp(1.75rem, 5vw, 5rem);
+        }
+
+        .npo-support-layout {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
         .npo-detail-list {
@@ -138,6 +254,10 @@
         .npo-detail-list p {
             margin: 0.2rem 0 0;
             font-size: 0.9rem;
+        }
+
+        #apply {
+            scroll-margin-top: 90px;
         }
 
         .application-privacy-note {
@@ -167,7 +287,7 @@
         }
 
         @media (max-width: 800px) {
-            .package-grid, .timeline-grid, .npo-support-layout {
+            .npo-hero-layout, .package-grid, .timeline-grid, .npo-support-layout, .npo-split-layout {
                 grid-template-columns: minmax(0, 1fr);
             }
         }
@@ -254,9 +374,7 @@
                 right: 0;
                 bottom: 0;
                 left: 0;
-                display: grid;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 0.5rem;
+                display: block;
                 padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom));
                 border-top: 1px solid var(--border);
                 background: rgba(255, 255, 255, 0.96);
@@ -267,10 +385,6 @@
             .npo-mobile-apply .btn {
                 width: 100%;
                 justify-content: center;
-                padding: 0.65rem 0.4rem;
-                font-size: 0.82rem;
-                text-align: center;
-                white-space: normal;
             }
 
             footer {
@@ -344,8 +458,7 @@
             <a href="index.html" onclick="toggleMenu()">Home</a>
             <a href="index.html#development-services" onclick="toggleMenu()">Services</a>
             <a href="quote.html" onclick="toggleMenu()">Get a Quote</a>
-            <a href="npo.html" onclick="toggleMenu()" class="active" aria-current="page">NPO Hub</a>
-            <a href="npo_services.html">Subsidised NPO Services</a>
+            <a href="npo.html" onclick="toggleMenu()" class="active">D-TECH NPO Digital Empowerment Program</a>
             <a href="marketplace.html" onclick="toggleMenu()">Digital Marketplace</a>
             <a href="ecosystem.html" onclick="toggleMenu()">Free Ecosystem</a>
             <a href="about.html" onclick="toggleMenu()">About Us</a>
@@ -362,61 +475,43 @@
         <section class="npo-hero" aria-labelledby="npo-title">
             <div class="container npo-container npo-hero-layout">
                 <div class="npo-hero-copy">
-                    <span class="npo-eyebrow">D-TECH NPO Digital Empowerment Program</span>
-                    <h1 id="npo-title">Affordable digital support for your NPO</h1>
-                    <p>A digital hub for South African NPOs, NGOs and community organisations. Get a website donors can find or pick a practical tool your team can use now, without paying for more than you need.</p>
-                    <div class="npo-actions">
-                        <a href="npo_services.html" class="btn btn-primary btn-lg">Explore other NPO services</a>
-                        <a href="#website-package" class="btn btn-outline btn-lg">See the website package</a>
+                    <span class="npo-eyebrow">For registered South African NPOs and NGOs</span>
+                    <h1 id="npo-title">D-TECH NPO Digital Empowerment Program</h1>
+                    <p>Give donors a place to see your work and get in touch. Get a Level 2 Dynamic Website, an official <code>.org.za</code> domain, and professional Zoho email.</p>
+                    <div class="npo-hero-actions">
+                        <a href="#apply" class="btn btn-primary btn-lg">Apply Now &rarr;</a>
+                        <a href="npo_services.html" class="btn btn-outline btn-lg">Other subsidised NPO services</a>
                     </div>
                 </div>
-                <div class="npo-hub-options">
-                    <h2>Find the right fit for your NPO</h2>
-                    <ul>
-                        <li>
-                            <a href="#website-package">Website, domain and email</a>
-                            <p><strong>R1,000 once off</strong> for the digital starter package for registered organisations.</p>
-                        </li>
-                        <li>
-                            <a href="npo_services.html#letterhead">D-TECH Letterhead Studio</a>
-                            <p>Turn existing letters into branded PDFs and get an editable Word template. Standard setup is <strong>R500 or less</strong>; approved organisations may qualify for further support.</p>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section class="npo-band npo-band-tint npo-anchor" id="other-services" aria-labelledby="npo-other-services-title">
-            <div class="container npo-container npo-featured-service">
-                <div class="npo-section-heading">
-                    <span class="npo-eyebrow">Beyond the website</span>
-                    <h2 id="npo-other-services-title">Other services for your NPO, at the lowest rate we can offer</h2>
-                    <p>Only need help with everyday documents? Get a tool that fits the job, without buying a website. We keep the standard setup affordable and can reduce it further for approved organisations when support is available.</p>
-                </div>
-                <div class="npo-featured-card">
-                    <span class="npo-eyebrow">Featured service · branded documents</span>
-                    <h3>D-TECH Letterhead Studio</h3>
-                    <p>Turn funding requests, donor thank-you letters and other correspondence into branded PDFs. Get a dedicated page and a matching editable Word template your team can use offline.</p>
-                    <p><strong>R500 maximum</strong> for standard once-off setup. No per-letter charge.</p>
-                    <a href="npo_services.html" class="btn btn-primary">See NPO services and pricing</a>
-                </div>
+                <dl class="npo-stats-grid" aria-label="Package at a glance">
+                    <div class="npo-stat">
+                        <dt class="npo-stat-val">R1,000</dt>
+                        <dd class="npo-stat-lbl">Subsidised flat fee</dd>
+                    </div>
+                    <div class="npo-stat">
+                        <dt class="npo-stat-val">R0 / month</dt>
+                        <dd class="npo-stat-lbl">Hosting fees</dd>
+                    </div>
+                    <div class="npo-stat">
+                        <dt class="npo-stat-val">7 days</dt>
+                        <dd class="npo-stat-lbl">Guaranteed turnaround</dd>
+                    </div>
+                    <div class="npo-stat">
+                        <dt class="npo-stat-val">5 accounts</dt>
+                        <dd class="npo-stat-lbl">Free Zoho business email</dd>
+                    </div>
+                </dl>
             </div>
         </section>
 
         <!-- Section 1: What is Included -->
-        <section class="npo-band npo-anchor" id="website-package" aria-labelledby="npo-package-title">
+        <section class="npo-band" id="website-package" aria-labelledby="npo-package-title">
             <div class="container npo-container">
                 <div class="npo-section-heading">
-                    <span class="npo-eyebrow">Website starter package</span>
-                    <h2 id="npo-package-title">Give donors a place to find your work</h2>
-                    <p>A website, domain and professional email for registered South African non-profits, so donors and grantmakers can see what you do and get in touch.</p>
+                    <span class="npo-eyebrow">All-in-one package</span>
+                    <h2 id="npo-package-title">Everything Your NPO Needs to Attract Donors</h2>
+                    <p>Donors, corporate CSI programs, and grantmakers require institutional credibility. This package removes the technical barrier completely.</p>
                 </div>
-                <ul class="npo-website-facts" aria-label="Website package at a glance">
-                    <li><strong>R1,000</strong> once off</li>
-                    <li><strong>R0</strong> monthly hosting</li>
-                    <li><strong>7-day</strong> guaranteed turnaround</li>
-                    <li><strong>5</strong> free Zoho email accounts</li>
-                </ul>
 
                 <div class="package-grid">
                     <div class="package-feature">
@@ -455,9 +550,6 @@
                             <li><span class="check" aria-hidden="true">✓</span> Zero monthly software retainers</li>
                         </ul>
                     </div>
-                </div>
-                <div class="npo-actions npo-package-actions">
-                    <a href="#apply" class="btn btn-primary">Apply for the R1,000 website</a>
                 </div>
             </div>
         </section>
@@ -598,19 +690,18 @@
         </div>
 
         <!-- Section 5: Intake Form -->
-        <section class="npo-band npo-anchor" id="apply" aria-labelledby="npo-apply-title">
+        <section class="npo-band" id="apply" aria-labelledby="npo-apply-title">
             <div class="container npo-container npo-split-layout">
                 <div>
                     <div class="npo-section-heading">
-                        <span class="npo-eyebrow">Website package application</span>
-                        <h2 id="npo-apply-title">Apply for the R1,000 website package</h2>
+                        <span class="npo-eyebrow">Direct application</span>
+                        <h2 id="npo-apply-title">Apply for the NPO Program</h2>
                         <p>Complete the form to open a pre-filled WhatsApp message. Review it and tap Send to submit your application; then share your registration certificate, logo, and project photos in the chat.</p>
                     </div>
                     <div class="deposit-note">
                         <strong>Deposit terms</strong>
                         <p>The R500 deposit covers registering your official domain name and secures your 7-day build slot. The final R500 balance is payable after you review the completed website and approve it.</p>
                     </div>
-                    <p class="npo-service-note">Only need a branded letterhead or a smaller digital setup? <a class="npo-action-link" href="npo_services.html">See other NPO services</a>.</p>
                 </div>
 
                 <form id="npoIntakeForm">
@@ -682,7 +773,7 @@
         <section class="npo-band npo-band-tint" aria-labelledby="npo-faq-title">
             <div class="container npo-container npo-split-layout">
                 <div>
-                    <span class="npo-eyebrow">Website package FAQ</span>
+                    <span class="npo-eyebrow">FAQ</span>
                     <h2 id="npo-faq-title">Frequently Asked Questions</h2>
                 </div>
 
@@ -708,7 +799,7 @@
                     </div>
 
                     <div class="faq-item">
-                        <h3>Who qualifies for the website package?</h3>
+                        <h3>Who qualifies for this program?</h3>
                         <p>Any registered South African Non-Profit Organisation (DSD NPO), Non-Profit Company (CIPC NPC), Community-Based Organisation (CBO), or registered Church/PBO holding valid registration credentials.</p>
                     </div>
                 </div>
@@ -731,7 +822,6 @@
                         <li><a href="index.html#development-services">Services</a></li>
                         <li><a href="quote.html">Get a Quote</a></li>
                         <li><a href="npo.html">D-TECH NPO Digital Empowerment Program</a></li>
-                        <li><a href="npo_services.html">Subsidised NPO Services</a></li>
                         <li><a href="marketplace.html">Digital Marketplace</a></li>
                         <li><a href="ecosystem.html">Free Ecosystem</a></li>
                     </ul>
@@ -762,9 +852,8 @@
         </div>
     </footer>
 
-    <aside class="npo-mobile-apply" id="mobileApplyCta" aria-label="Quick links to NPO services">
-        <a href="#apply" class="btn btn-outline">Apply for a website</a>
-        <a href="npo_services.html" class="btn btn-primary">Other NPO services</a>
+    <aside class="npo-mobile-apply" id="mobileApplyCta" aria-label="Quick application link">
+        <a href="#apply" class="btn btn-primary" aria-label="Apply for the D-TECH NPO Digital Empowerment Program">Apply Now &rarr;</a>
     </aside>
 
     <!-- Form Handler Script -->
@@ -810,7 +899,7 @@
             }
 
             return `Hi D-TECH Services 👋\n\n`
-                + `I would like to apply for the *D-TECH NPO Digital Empowerment Program website package (R1,000)*:\n\n`
+                + `I would like to apply for the *D-TECH NPO Digital Empowerment Program (R1,000)*:\n\n`
                 + `• *Organization:* ${name}\n`
                 + `• *Registration:* ${reg}\n`
                 + `• *Director/Contact:* ${director}\n`
