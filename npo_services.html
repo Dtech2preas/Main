@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Affordable digital services for South African NPOs and NGOs. Start with D-TECH Letterhead Studio: a branded PDF tool and editable Word template for R500 or less, with support for approved organisations.">
+    <meta name="description" content="Subsidised digital services for South African NPOs and NGOs. Explore D-TECH Letterhead Studio and Business Portal plans for quotes, invoices and payment tracking.">
     <meta name="author" content="D-TECH Services">
-    <title>Subsidised NPO Services &amp; Letterhead Studio | D-TECH Services</title>
+    <title>Subsidised NPO Services | D-TECH Services</title>
     <link rel="canonical" href="https://dtech-services.co.za/npo_services.html">
     <meta property="og:title" content="Subsidised NPO Services | D-TECH Services">
-    <meta property="og:description" content="Meet D-TECH Letterhead Studio: branded PDFs and an editable Word template, with once-off setup capped at R500 and further support for approved organisations when available.">
+    <meta property="og:description" content="Create branded letters with D-TECH Letterhead Studio or manage quotes, invoices and payments with D-TECH Business Portal. See subsidised prices for approved NPOs.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://dtech-services.co.za/npo_services.html">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,6 +16,114 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/npo.css">
+    <style>
+        .npo-catalogue {
+            padding: clamp(1rem, 4vw, 3.75rem) 0;
+        }
+
+        .npo-catalogue h1 {
+            font-size: clamp(1.55rem, 4vw, 3.5rem);
+            margin-bottom: 0.55rem;
+        }
+
+        .npo-catalogue-intro {
+            margin: 0 0 clamp(0.85rem, 2vw, 1.5rem);
+            font-size: clamp(0.88rem, 1.4vw, 1rem);
+            line-height: 1.4;
+        }
+
+        .npo-catalogue-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+            gap: clamp(0.75rem, 2vw, 1.25rem);
+        }
+
+        .npo-catalogue-card {
+            display: flex;
+            flex-direction: column;
+            align-items: start;
+            gap: 0.45rem;
+            padding: clamp(0.85rem, 2.5vw, 1.75rem);
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--primary);
+            background: var(--bg-surface);
+        }
+
+        .npo-catalogue-card h2 {
+            font-size: clamp(1.15rem, 2.3vw, 1.65rem);
+        }
+
+        .npo-catalogue-card p {
+            margin: 0;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .npo-catalogue-card .npo-catalogue-price {
+            color: var(--text-main);
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        .npo-catalogue-card .npo-actions {
+            gap: 0.4rem 0.75rem;
+            margin-top: auto;
+            padding-top: 0.3rem;
+            font-size: 0.88rem;
+        }
+
+        .npo-catalogue-card .btn {
+            padding: 0.55rem 0.7rem;
+            font-size: inherit;
+        }
+
+        .npo-catalogue-card .btn-whatsapp {
+            background-color: #047857;
+        }
+
+        .npo-catalogue-card .btn-whatsapp:hover {
+            background-color: #065F46;
+        }
+
+        .npo-detail-panel {
+            border: 1px solid var(--border);
+            background: var(--bg-surface);
+        }
+
+        .npo-detail-panel + .npo-detail-panel {
+            margin-top: 0.75rem;
+        }
+
+        .npo-detail-panel summary {
+            padding: 0.9rem clamp(0.85rem, 2vw, 1.5rem);
+            color: var(--primary);
+            font-weight: 750;
+            cursor: pointer;
+        }
+
+        .npo-detail-panel[open] summary {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .npo-detail-panel .npo-container {
+            padding-inline: clamp(0.85rem, 2.5vw, 2rem);
+        }
+
+        .npo-detail-panel .npo-band {
+            padding-block: clamp(1.5rem, 3vw, 2.5rem);
+        }
+
+        .npo-detail-panel .npo-band:last-child {
+            border-bottom: 0;
+        }
+
+        @media (max-width: 430px) {
+            .npo-catalogue-card {
+                gap: 0.3rem;
+                padding: 0.65rem 0.8rem;
+            }
+        }
+    </style>
 </head>
 <body class="npo-page">
     <header>
@@ -31,49 +139,53 @@
                 <div class="npo-services-nav">
                     <a href="npo.html">NPO Hub</a>
                     <span aria-current="page">NPO Services</span>
-                    <a href="#enquire" class="btn btn-secondary btn-sm">Enquire</a>
                 </div>
             </nav>
         </div>
     </header>
 
     <main>
-        <section class="npo-hero" aria-labelledby="npo-services-title">
-            <div class="container npo-container npo-hero-layout">
-                <div class="npo-hero-copy">
-                    <span class="npo-eyebrow">D-TECH NPO Digital Empowerment Program</span>
-                    <h1 id="npo-services-title">Affordable services for your NPO</h1>
-                    <p>Get the tools your organisation needs without buying a full website. First up: D-TECH Letterhead Studio, a branded PDF tool and matching Word template for your everyday letters.</p>
-                    <div class="npo-actions">
-                        <a href="#letterhead" class="btn btn-primary btn-lg">Explore Letterhead Studio</a>
-                        <a href="#pricing" class="btn btn-outline btn-lg">See pricing &amp; support</a>
-                    </div>
-                </div>
-                <figure class="npo-service-preview">
-                    <div class="npo-sample-letter">
-                        <div class="npo-sample-brand">
-                            <span class="npo-sample-mark" aria-hidden="true">CL</span>
-                            <div><strong>Community Link NPO</strong>Local support for young people</div>
+        <section class="npo-hero npo-catalogue npo-anchor" id="services" aria-labelledby="npo-services-title">
+            <div class="container npo-container">
+                <span class="npo-eyebrow">D-TECH Empowerment Program</span>
+                <h1 id="npo-services-title">Subsidised NPO services</h1>
+                <p class="npo-catalogue-intro">For South African NPOs and NGOs.</p>
+                <div class="npo-catalogue-grid">
+                    <!-- To add a service, add a card here and a matching details panel below. -->
+                    <article class="npo-catalogue-card" aria-labelledby="letterhead-card-title">
+                        <h2 id="letterhead-card-title">D-TECH Letterhead Studio</h2>
+                        <p>Branded PDFs and a Word template.</p>
+                        <p class="npo-catalogue-price">R500 max for standard setup</p>
+                        <div class="npo-actions">
+                            <a href="#letterhead" class="btn btn-outline" aria-label="Details and pricing for Letterhead Studio">Details</a>
+                            <a href="https://wa.me/27670015423?text=Hi%20D-TECH%2C%20I%27d%20like%20to%20enquire%20about%20Letterhead%20Studio%20for%20my%20NPO." class="btn btn-whatsapp" aria-label="Ask about Letterhead Studio on WhatsApp">WhatsApp</a>
+                            <a href="mailto:info@dtech-services.co.za?subject=D-TECH%20Letterhead%20Studio%20enquiry" class="npo-action-link" aria-label="Email about Letterhead Studio">Email</a>
                         </div>
-                        <p><strong>Re: Community partnership</strong></p>
-                        <p>Thank you for supporting our after-school programme. Your contribution helps us give more learners a safe place to study.</p>
-                        <p>Kind regards,<br>The Community Link team</p>
-                        <div class="npo-sample-footer">Approved contact details appear here</div>
-                    </div>
-                    <figcaption>Illustrative letterhead. Your Studio uses your own logo, colours and approved details.</figcaption>
-                </figure>
+                    </article>
+                    <article class="npo-catalogue-card" aria-labelledby="business-portal-card-title">
+                        <h2 id="business-portal-card-title">D-TECH Business Portal</h2>
+                        <p>Quotes, invoices and payment tracking.</p>
+                        <p class="npo-catalogue-price">Pro R350/year · Premium R850/year · Pro tester R80 for 2 months</p>
+                        <div class="npo-actions">
+                            <a href="#business-portal" class="btn btn-outline" aria-label="Details and pricing for Business Portal">Details</a>
+                            <a href="https://wa.me/27670015423?text=Hi%20D-TECH%2C%20I%27d%20like%20to%20enquire%20about%20the%20subsidised%20Business%20Portal%20plans%20for%20my%20NPO." class="btn btn-whatsapp" aria-label="Ask about Business Portal on WhatsApp">WhatsApp</a>
+                            <a href="mailto:info@dtech-services.co.za?subject=Business%20Portal%20NPO%20enquiry" class="npo-action-link" aria-label="Email about Business Portal">Email</a>
+                        </div>
+                    </article>
+                </div>
             </div>
         </section>
 
-        <nav class="container npo-container npo-jump-links" aria-label="On this page">
-            <a href="#letterhead">Letterhead Studio</a>
-            <a href="#pricing">Pricing &amp; support</a>
-            <a href="#how-it-works">How it works</a>
-            <a href="#features">Tool features</a>
-            <a href="#enquire">Enquire</a>
-        </nav>
+        <section class="npo-band npo-band-tint" aria-labelledby="npo-detail-title">
+            <div class="container npo-container">
+                <div class="npo-section-heading">
+                    <h2 id="npo-detail-title">Service details and pricing</h2>
+                    <p>Open a service to see what’s included, who it’s for and how to get started.</p>
+                </div>
+                <details class="npo-detail-panel">
+                    <summary>Letterhead Studio details</summary>
 
-        <!-- Add future services as separate entries; the Letterhead Studio is the only current listing. -->
+        <!-- Letterhead Studio -->
         <section class="npo-band npo-anchor" id="letterhead" aria-labelledby="npo-letterhead-title">
             <div class="container npo-container npo-split-layout">
                 <div class="npo-section-heading">
@@ -223,6 +335,52 @@
                     <a class="btn btn-outline btn-lg" href="mailto:info@dtech-services.co.za?subject=D-TECH%20Letterhead%20Studio%20enquiry">Email D-TECH</a>
                 </div>
                 <p class="npo-service-note">Need a website, domain and email instead? <a class="npo-action-link" href="npo.html#website-package">View the R1,000 website package</a>.</p>
+                <p><a class="npo-action-link" href="#services">Back to all NPO services</a></p>
+            </div>
+        </section>
+
+                </details>
+                <details class="npo-detail-panel">
+                    <summary>Business Portal details</summary>
+
+        <section class="npo-band npo-anchor" id="business-portal" aria-labelledby="npo-business-portal-title">
+            <div class="container npo-container">
+                <div class="npo-section-heading">
+                    <span class="npo-eyebrow">Quotes, invoices and payments</span>
+                    <h2 id="npo-business-portal-title">D-TECH Business Portal</h2>
+                    <p>If your NPO charges for workshops, bills for training or delivers services under contract, use the portal to turn accepted quotes into invoices, see what’s unpaid and record payments in one place.</p>
+                    <p>Approved South African NPOs can enquire about the flat rates below. Annual plans are paid in one payment for 12 months of access, not a monthly charge or a lifetime licence.</p>
+                </div>
+                <div class="npo-pricing-grid">
+                    <div class="npo-price-option">
+                        <span class="npo-eyebrow">Subsidised annual plan</span>
+                        <h3>Pro</h3>
+                        <span class="npo-price">R350 for 12 months</span>
+                        <p>Save R140 on the standard R490 annual price. Create unlimited branded quotes and invoices without a D-TECH watermark, track payments and manage contracts. Includes up to 50 client records and 50 product or service records.</p>
+                    </div>
+                    <div class="npo-price-option">
+                        <span class="npo-eyebrow">Subsidised annual plan</span>
+                        <h3>Premium</h3>
+                        <span class="npo-price">R850 for 12 months</span>
+                        <p>Save R440 on the standard R1,290 annual price. Includes Pro features plus bank CSV reconciliation, transaction categorisation rules, financial reports and CSV exports.</p>
+                    </div>
+                    <div class="npo-price-option">
+                        <span class="npo-eyebrow">Short trial · enquire about availability</span>
+                        <h3>Two-month Pro tester</h3>
+                        <span class="npo-price">R80 for 2 months</span>
+                        <p>One payment for two months of Pro access. Try it with your regular quotes and invoices before deciding whether to take an annual plan.</p>
+                    </div>
+                </div>
+                <p class="npo-service-note">The portal records payments and generates ordinary receipts. It does not issue Section 18A donation receipts or replace grant reporting.</p>
+                <p>Tell us your organisation’s name and the plan you’re interested in. We’ll confirm eligibility, availability and how to get started before you pay.</p>
+                <div class="npo-actions">
+                    <a class="btn btn-primary btn-lg" href="https://wa.me/27670015423?text=Hi%20D-TECH%2C%20I%27d%20like%20to%20enquire%20about%20the%20subsidised%20Business%20Portal%20plans%20for%20my%20NPO.">Ask about Business Portal on WhatsApp</a>
+                    <a class="btn btn-outline btn-lg" href="mailto:info@dtech-services.co.za?subject=Business%20Portal%20NPO%20enquiry">Email D-TECH</a>
+                </div>
+                <p class="npo-service-note"><a class="npo-action-link" href="#services">Back to all NPO services</a></p>
+            </div>
+        </section>
+                </details>
             </div>
         </section>
     </main>
